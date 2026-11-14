@@ -4,9 +4,10 @@ import {
   acessoFinancas, mesAtual, mesLongo, situacao, SITUACAO_ROTULO, somarMeses, valorEfetivo, hojeISO,
 } from "@/lib/financas";
 import { carregarBase } from "@/lib/financas-dados";
-import { baixarLancamento, criarLancamento, editarLancamento, estornarLancamento, excluirLancamento } from "@/lib/financas-actions";
+import { baixarLancamento, editarLancamento, estornarLancamento, excluirLancamento } from "@/lib/financas-actions";
 import { fmtReais, reaisParaCampo } from "@/lib/dinheiro";
 import { fmtData } from "@/lib/entregas";
+import { NovaContaForm } from "./nova-conta-form";
 
 const campo = "rounded border px-2 py-1 text-sm";
 const COR = { pago: "text-green-700", vencido: "text-red-600", vence_hoje: "text-orange-600", a_vencer: "text-slate-600" } as const;
@@ -43,19 +44,7 @@ export async function ListaLancamentos({ clienteId, tipo, sp }: { clienteId: str
       {a.edita && (
         <details className="rounded-xl border bg-white p-4">
           <summary className="cursor-pointer font-medium">+ Nova conta {tipo === "pagar" ? "a pagar" : "a receber"}</summary>
-          <form action={criarLancamento.bind(null, clienteId, tipo)} className="mt-3 grid gap-2 md:grid-cols-3">
-            <input name="descricao" placeholder="Descrição" required className={`${campo} md:col-span-2`} />
-            <input name="valor" placeholder="Valor (R$)" required className={campo} />
-            <input name="parceiro" placeholder={tipo === "pagar" ? "Fornecedor" : "Cliente"} className={campo} />
-            {tipo === "receber" && <input name="telefone" placeholder="WhatsApp do cliente (cobrança)" className={campo} />}
-            <input name="vencimento" type="date" required defaultValue={hoje} className={campo} />
-            <select name="categoria" className={campo}><option value="">Categoria…</option>{catsTipo.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</select>
-            <select name="conta" className={campo}><option value="">Conta bancária…</option>{base.contas.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</select>
-            <select name="repeticao" className={campo}><option value="unica">Lançamento único</option><option value="parcelado">Parcelado</option><option value="mensal">Recorrente (todo mês)</option></select>
-            <input name="parcelas" type="number" min={1} max={48} placeholder="Nº de parcelas" className={campo} />
-            <input name="observacao" placeholder="Observação" className={`${campo} md:col-span-2`} />
-            <Botao className="rounded bg-brand px-3 py-1 text-sm text-white">Salvar</Botao>
-          </form>
+          <NovaContaForm clienteId={clienteId} tipo={tipo} categorias={catsTipo.map((c) => ({ id: c.id, nome: c.nome }))} contas={base.contas.map((c) => ({ id: c.id, nome: c.nome }))} hoje={hoje} />
         </details>
       )}
 
@@ -82,8 +71,8 @@ export async function ListaLancamentos({ clienteId, tipo, sp }: { clienteId: str
                           <details>
                             <summary className="cursor-pointer underline">{tipo === "pagar" ? "Pagar" : "Receber"}</summary>
                             <form action={baixarLancamento.bind(null, clienteId, l.id)} className="mt-1 flex flex-col gap-1">
-                              <input name="data" type="date" defaultValue={hoje} className={campo} />
-                              <input name="valor" defaultValue={reaisParaCampo(l.valorCentavos)} className={campo} />
+                              <input name="data" type="date" aria-label="Data do pagamento" defaultValue={hoje} className={campo} />
+                              <input name="valor" aria-label="Valor pago (R$)" defaultValue={reaisParaCampo(l.valorCentavos)} className={campo} />
                               <Botao className="rounded bg-brand px-2 py-1 text-white">Confirmar</Botao>
                             </form>
                           </details>
@@ -91,13 +80,13 @@ export async function ListaLancamentos({ clienteId, tipo, sp }: { clienteId: str
                         <details>
                           <summary className="cursor-pointer underline">Editar</summary>
                           <form action={editarLancamento.bind(null, clienteId, l.id)} className="mt-1 flex w-64 flex-col gap-1">
-                            <input name="descricao" defaultValue={l.descricao} required className={campo} />
-                            <input name="valor" defaultValue={reaisParaCampo(l.valorCentavos)} required className={campo} />
-                            <input name="vencimento" type="date" defaultValue={l.vencimento} required className={campo} />
-                            <input name="parceiro" defaultValue={l.parceiro ?? ""} placeholder={tipo === "pagar" ? "Fornecedor" : "Cliente"} className={campo} />
+                            <input name="descricao" aria-label="Descrição" defaultValue={l.descricao} required className={campo} />
+                            <input name="valor" aria-label="Valor (R$)" inputMode="decimal" defaultValue={reaisParaCampo(l.valorCentavos)} required className={campo} />
+                            <input name="vencimento" type="date" aria-label="Vencimento" defaultValue={l.vencimento} required className={campo} />
+                            <input name="parceiro" aria-label={tipo === "pagar" ? "Fornecedor" : "Cliente"} defaultValue={l.parceiro ?? ""} placeholder={tipo === "pagar" ? "Fornecedor" : "Cliente"} className={campo} />
                             {tipo === "receber" && <input name="telefone" defaultValue={l.parceiroTelefone ?? ""} placeholder="WhatsApp" className={campo} />}
-                            <select name="categoria" defaultValue={l.categoriaId ?? ""} className={campo}><option value="">Categoria…</option>{catsTipo.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</select>
-                            <select name="conta" defaultValue={l.contaId ?? ""} className={campo}><option value="">Conta bancária…</option>{base.contas.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</select>
+                            <select name="categoria" aria-label="Categoria" defaultValue={l.categoriaId ?? ""} className={campo}><option value="">Categoria…</option>{catsTipo.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</select>
+                            <select name="conta" aria-label="Conta bancária" defaultValue={l.contaId ?? ""} className={campo}><option value="">Sem conta</option>{base.contas.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}</select>
                             {l.recorrenciaId && (
                               <select name="escopo" defaultValue="este" className={campo}>
                                 <option value="este">Só este mês</option>
@@ -107,7 +96,7 @@ export async function ListaLancamentos({ clienteId, tipo, sp }: { clienteId: str
                             <Botao className="rounded bg-brand px-2 py-1 text-white">Salvar alterações</Botao>
                           </form>
                         </details>
-                        <form action={excluirLancamento.bind(null, clienteId, l.id)}><Botao className="text-red-600 underline">Excluir</Botao></form>
+                        <form action={excluirLancamento.bind(null, clienteId, l.id)}><Botao confirmar={`Excluir "${l.descricao}"?${l.recorrenciaId ? " Este é um lançamento recorrente: só este mês é excluído." : ""} Não dá para desfazer.`} className="text-red-600 underline">Excluir</Botao></form>
                       </div>
                     </td>
                   )}

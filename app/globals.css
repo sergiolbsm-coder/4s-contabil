@@ -14,7 +14,7 @@
   --color-slate-100: #ede7f7;
   --color-slate-200: #ddd5ee;
   --color-slate-300: #c9bfe0;
-  --color-slate-400: #9a91ad;
+  --color-slate-400: #786f8c;
   --color-slate-500: #6f667e;
   --color-slate-600: #5a5169;
   --color-slate-700: #3d3253;
@@ -51,12 +51,12 @@
 }
 
 /* botão primário: gradiente roxo → magenta (cor da marca do escritório + acento IDL) */
-button.bg-brand {
+button.bg-brand, a.bg-brand {
   background-image: linear-gradient(135deg, color-mix(in srgb, var(--brand, #391694) 55%, #000), var(--idl-magenta));
   font-weight: 600;
   transition: transform 0.2s, box-shadow 0.2s;
 }
-button.bg-brand:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255, 0, 96, 0.3); }
+button.bg-brand:hover, a.bg-brand:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255, 0, 96, 0.3); }
 
 /* selos e rótulos em mono */
 .rounded-full.bg-slate-100 { font-family: var(--font-mono); letter-spacing: 0.04em; }

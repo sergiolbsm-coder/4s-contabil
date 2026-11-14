@@ -3,7 +3,7 @@
 import { Botao } from "@/components/botao";
 import { useActionState } from "react";
 
-type Estado = { erro?: string } | undefined;
+type Estado = { erro?: string; ok?: string } | undefined;
 type Valores = Partial<Record<
   "razaoSocial" | "nomeFantasia" | "logoUrl" | "cnpj" | "solucao" | "regime" | "status" | "certificadoValidade" | "observacoes",
   string | null
@@ -52,7 +52,8 @@ export function ClienteForm({
       <label className="sm:col-span-2">Observações
         <textarea name="observacoes" rows={3} defaultValue={valores.observacoes ?? ""} className={campo} />
       </label>
-      {state?.erro && <p className="text-sm text-red-600 sm:col-span-2">{state.erro}</p>}
+      {state?.erro && <p role="alert" className="text-sm text-red-600 sm:col-span-2">{state.erro}</p>}
+      {state?.ok && <p role="status" className="text-sm text-green-700 sm:col-span-2">✓ {state.ok}</p>}
       <Botao disabled={pending} className="rounded bg-brand px-4 py-2 text-white disabled:opacity-60 sm:col-span-2 sm:w-fit">
         {pending ? "Salvando…" : rotuloBotao}
       </Botao>

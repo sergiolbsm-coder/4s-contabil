@@ -6,6 +6,8 @@ import { clientes } from "@/db/schema";
 import { exigirUsuario } from "@/lib/session";
 import { homePara, podeVerClientes } from "@/lib/papeis";
 
+export const metadata = { title: "Finanças dos clientes" };
+
 export const dynamic = "force-dynamic";
 
 export default async function FinancasInicio() {

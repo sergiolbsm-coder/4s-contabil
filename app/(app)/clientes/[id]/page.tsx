@@ -11,6 +11,8 @@ import { iniciarOnboarding } from "@/lib/onboarding-actions";
 import { adicionarContato, adicionarContrato, atualizarCliente, atualizarStatusContrato, removerContato } from "@/lib/clientes-actions";
 import { ClienteForm } from "../cliente-form";
 
+export const metadata = { title: "Ficha do cliente" };
+
 export const dynamic = "force-dynamic";
 
 const campo = "rounded border px-2 py-1 text-sm";
@@ -62,7 +64,7 @@ export default async function ClienteDetalhe({ params }: { params: Promise<{ id:
           {cts.map((t) => (
             <li key={t.id} className="flex items-center justify-between p-3">
               <span>{t.nome}{t.cargo && ` · ${t.cargo}`}{t.email && ` · ${t.email}`}{t.telefone && ` · ${t.telefone}`}</span>
-              {edita && <form action={removerContato.bind(null, id, t.id)}><Botao className="text-red-600 underline">remover</Botao></form>}
+              {edita && <form action={removerContato.bind(null, id, t.id)}><Botao confirmar="Remover este contato?" className="text-red-600 underline">remover</Botao></form>}
             </li>
           ))}
         </ul>

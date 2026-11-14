@@ -9,6 +9,8 @@ import { fmtReais, reaisParaCampo } from "@/lib/dinheiro";
 import { Botao } from "@/components/botao";
 import { GerarToken } from "./conexao";
 
+export const metadata = { title: "Growth" };
+
 export const dynamic = "force-dynamic";
 const campo = "w-full rounded border px-2 py-1 text-sm";
 const Rotulo = ({ t, dica, children }: { t: string; dica?: string; children: React.ReactNode }) => (
@@ -374,6 +376,30 @@ export default async function Growth({ params, searchParams }: { params: Promise
         )}
       </section>
 
+
+      {pronto && !proj && <p className="rounded-xl border border-orange-300 bg-orange-50 p-4 text-sm">Para ver a <b>projeção de 12 meses</b>, informe o <b>faturamento atual por mês</b> nas premissas (ou lance receitas em Finanças nos últimos 3 meses).</p>}
+
+      {proj && (
+        <section className="rounded-xl border bg-white p-4">
+          <h3 className="mb-1 font-semibold">5. Projeção dos próximos 12 meses</h3>
+          <p className="mb-3 text-sm text-slate-500">Parte do faturamento atual ({fmtReais(receitaBase)}) crescendo {pct((pr?.crescimentoMensalBps ?? 0) / 10000)} ao mês, com as premissas acima. {proj.primeiroLucro ? `Primeiro mês com lucro: ${mesLongo(proj.primeiroLucro)}.` : "Nenhum mês com lucro nesse cenário."}</p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b text-slate-500"><tr><th className="py-2">Mês</th><th className="text-right">Faturamento</th>{p.usaMidia && <th className="text-right">Mídia</th>}<th className="text-right">Resultado</th><th className="text-right">Acumulado</th></tr></thead>
+              <tbody>
+                {proj.linhas.map((l) => (
+                  <tr key={l.mes} className="border-b last:border-0">
+                    <td className="py-2">{mesCurto(l.mes)}</td><td className="text-right">{fmtReais(l.receita)}</td>{p.usaMidia && <td className="text-right">{fmtReais(l.midia)}</td>}
+                    <td className={`text-right ${l.resultado < 0 ? "text-red-600" : "text-green-700"}`}>{fmtReais(l.resultado)}</td>
+                    <td className={`text-right ${l.acumulado < 0 ? "text-red-600" : ""}`}>{fmtReais(l.acumulado)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       <section className="rounded-xl border bg-white p-4">
         <h3 className="mb-1 font-semibold">{proj ? "6" : "5"}. Conexão com o IL Campanhas</h3>
         <p className="mb-3 text-sm text-slate-500">
@@ -414,29 +440,6 @@ export default async function Growth({ params, searchParams }: { params: Promise
           </form>
         )}
       </section>
-
-      {pronto && !proj && <p className="rounded-xl border border-orange-300 bg-orange-50 p-4 text-sm">Para ver a <b>projeção de 12 meses</b>, informe o <b>faturamento atual por mês</b> nas premissas (ou lance receitas em Finanças nos últimos 3 meses).</p>}
-
-      {proj && (
-        <section className="rounded-xl border bg-white p-4">
-          <h3 className="mb-1 font-semibold">5. Projeção dos próximos 12 meses</h3>
-          <p className="mb-3 text-sm text-slate-500">Parte do faturamento atual ({fmtReais(receitaBase)}) crescendo {pct((pr?.crescimentoMensalBps ?? 0) / 10000)} ao mês, com as premissas acima. {proj.primeiroLucro ? `Primeiro mês com lucro: ${mesLongo(proj.primeiroLucro)}.` : "Nenhum mês com lucro nesse cenário."}</p>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b text-slate-500"><tr><th className="py-2">Mês</th><th className="text-right">Faturamento</th>{p.usaMidia && <th className="text-right">Mídia</th>}<th className="text-right">Resultado</th><th className="text-right">Acumulado</th></tr></thead>
-              <tbody>
-                {proj.linhas.map((l) => (
-                  <tr key={l.mes} className="border-b last:border-0">
-                    <td className="py-2">{mesCurto(l.mes)}</td><td className="text-right">{fmtReais(l.receita)}</td>{p.usaMidia && <td className="text-right">{fmtReais(l.midia)}</td>}
-                    <td className={`text-right ${l.resultado < 0 ? "text-red-600" : "text-green-700"}`}>{fmtReais(l.resultado)}</td>
-                    <td className={`text-right ${l.acumulado < 0 ? "text-red-600" : ""}`}>{fmtReais(l.acumulado)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
     </div>
   );
 }

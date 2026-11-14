@@ -69,7 +69,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <span className="block text-lg font-semibold">
               {empresa.logoUrl ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={empresa.logoUrl} alt={empresa.nome ?? empresa.razao} className="max-h-12 max-w-full rounded bg-white/95 p-1" /> : (empresa.nome ?? empresa.razao)}
             </span>
-            <span className="mt-1 block text-[11px] text-white/60">Atendimento: {esc.nome}</span>
+            <span className="mt-1 block text-[11px] text-white/75">Atendimento: {esc.nome}</span>
           </Link>
         ) : (
           <Link href="/" className="block px-3 text-lg font-semibold">
@@ -93,7 +93,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <Link href="/trocar-senha" className="underline">Trocar senha</Link>
             <form action={sair}><Botao className="underline">Sair</Botao></form>
           </div>
-          <div className="pt-2 font-mono text-[10px] uppercase tracking-widest text-white/50">{PRODUTO} · Instituto da Liderança</div>
+          <div className="pt-2 font-mono text-[10px] uppercase tracking-widest text-white/70">{PRODUTO} · Instituto da Liderança</div>
         </div>
       </aside>
       <main className="min-w-0 flex-1 p-4 md:p-8"><div className="mx-auto max-w-5xl">{children}</div></main>

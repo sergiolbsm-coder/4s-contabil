@@ -7,6 +7,8 @@ import { exigirUsuario } from "@/lib/session";
 import { homePara, podeVerClientes } from "@/lib/papeis";
 import { carregarTrilha } from "@/lib/onboarding-sync";
 
+export const metadata = { title: "Onboarding" };
+
 export const dynamic = "force-dynamic";
 
 export default async function PainelOnboarding() {
@@ -39,7 +41,7 @@ export default async function PainelOnboarding() {
             <tr><th className="p-3">Cliente</th><th className="p-3">Etapa atual</th><th className="p-3">Progresso</th><th className="p-3">Próximo item a resolver</th></tr>
           </thead>
           <tbody>
-            {linhas.length === 0 && <tr><td colSpan={4} className="p-6 text-center text-slate-500">Nenhum onboarding em andamento. Inicie pela ficha do cliente.</td></tr>}
+            {linhas.length === 0 && <tr><td colSpan={4} className="p-6 text-center text-slate-500">Nenhum onboarding em andamento. <Link href="/clientes" className="font-medium text-brand underline">Abra a ficha de um cliente</Link> para iniciar.</td></tr>}
             {linhas.map((l) => (
               <tr key={l.id} className="border-b last:border-0">
                 <td className="p-3"><Link href={`/onboarding/${l.id}`} className="font-medium hover:underline">{l.nome}</Link></td>

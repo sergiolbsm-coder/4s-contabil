@@ -7,6 +7,8 @@ import { PERGUNTAS_DIAGNOSTICO } from "@/lib/onboarding";
 import { carregarTrilha } from "@/lib/onboarding-sync";
 import { adicionarDocumento, alternarDocumento, alternarMovimentacao, salvarDiagnostico } from "@/lib/onboarding-actions";
 
+export const metadata = { title: "Onboarding do cliente" };
+
 export const dynamic = "force-dynamic";
 
 const campo = "rounded border px-2 py-1 text-sm";

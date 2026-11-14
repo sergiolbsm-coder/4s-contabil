@@ -127,7 +127,7 @@ export function PainelChamado({ id, inicial, aoMudar }: { id: string; inicial?: 
             <li key={x.id} className="flex items-center justify-between gap-2 p-2">
               <span className="min-w-0"><a href={x.url} target="_blank" rel="noopener noreferrer" className="font-medium underline">{x.nome}</a>
                 <span className="block text-[11px] text-slate-500">{x.visivel ? "visível ao cliente" : "interno"} · {x.autor ?? "—"} · {dt(x.criadoEm)}</span></span>
-              <Botao disabled={ocupado} onClick={() => executar(() => removerDocumentoChamado(d.id, x.id), "Documento removido.")} className="text-xs text-red-600 underline">remover</Botao>
+              <Botao confirmar="Remover este documento do chamado?" disabled={ocupado} onClick={() => executar(() => removerDocumentoChamado(d.id, x.id), "Documento removido.")} className="text-xs text-red-600 underline">remover</Botao>
             </li>
           ))}
         </ul>

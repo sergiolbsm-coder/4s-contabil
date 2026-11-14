@@ -2,6 +2,8 @@ import { Botao } from "@/components/botao";
 import { exigirUsuario } from "@/lib/session";
 import { sair } from "@/lib/auth-actions";
 
+export const metadata = { title: "Sem acesso" };
+
 export default async function SemAcesso() {
   const u = await exigirUsuario();
   return (

@@ -7,6 +7,8 @@ import { acessoFinancas, mesAtual, mesLongo, somarMeses } from "@/lib/financas";
 import { excluirBeneficio, lancarBeneficio } from "@/lib/financas-actions";
 import { fmtReais } from "@/lib/dinheiro";
 
+export const metadata = { title: "Benefícios" };
+
 export const dynamic = "force-dynamic";
 const campo = "rounded border px-2 py-1 text-sm";
 
@@ -40,7 +42,7 @@ export default async function Beneficios({ params, searchParams }: { params: Pro
         {lista.map(({ b, nome }) => (
           <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
             <span>{nome} · {TIPOS_BENEFICIO[b.tipo]}{b.descricao && ` · ${b.descricao}`}</span>
-            <span className="flex items-center gap-3"><b>{fmtReais(b.valorCentavos)}</b>{a.edita && <form action={excluirBeneficio.bind(null, clienteId, b.id)}><Botao className="text-xs text-red-600 underline">Excluir</Botao></form>}</span>
+            <span className="flex items-center gap-3"><b>{fmtReais(b.valorCentavos)}</b>{a.edita && <form action={excluirBeneficio.bind(null, clienteId, b.id)}><Botao confirmar="Excluir este benefício? Não dá para desfazer." className="text-xs text-red-600 underline">Excluir</Botao></form>}</span>
           </li>
         ))}
       </ul>

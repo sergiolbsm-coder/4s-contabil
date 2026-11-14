@@ -6,6 +6,8 @@ import { exigirUsuario } from "@/lib/session";
 import { homePara, podeVerClientes } from "@/lib/papeis";
 import { ChamadoForm } from "./chamado-form";
 
+export const metadata = { title: "Novo chamado" };
+
 export const dynamic = "force-dynamic";
 
 export default async function NovoChamado() {

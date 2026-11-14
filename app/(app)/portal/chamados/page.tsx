@@ -7,6 +7,8 @@ import { exigirUsuario } from "@/lib/session";
 import { homePara } from "@/lib/papeis";
 import { CATEGORIAS, STATUS_CLIENTE, estourado } from "@/lib/chamados";
 
+export const metadata = { title: "Meus chamados" };
+
 export const dynamic = "force-dynamic";
 
 const dt = (d: Date) => d.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });

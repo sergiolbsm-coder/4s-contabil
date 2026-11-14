@@ -4,6 +4,8 @@ import { homePara, podeEditarClientes } from "@/lib/papeis";
 import { criarCliente } from "@/lib/clientes-actions";
 import { ClienteForm } from "../cliente-form";
 
+export const metadata = { title: "Novo cliente" };
+
 export default async function NovoCliente() {
   const u = await exigirUsuario();
   if (!podeEditarClientes(u.papel)) redirect("/clientes");

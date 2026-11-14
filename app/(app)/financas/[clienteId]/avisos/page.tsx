@@ -2,6 +2,8 @@ import Link from "next/link";
 import { acessoFinancas } from "@/lib/financas";
 import { calcularAvisos, carregarBase } from "@/lib/financas-dados";
 
+export const metadata = { title: "Avisos" };
+
 export const dynamic = "force-dynamic";
 
 const ESTILO = { critico: "border-red-300 bg-red-50", atencao: "border-orange-300 bg-orange-50", info: "border-slate-200 bg-white" } as const;

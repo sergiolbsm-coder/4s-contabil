@@ -5,6 +5,8 @@ import { escritorios } from "@/db/schema";
 import { PRODUTO, corSegura } from "@/lib/escritorio";
 import { LoginForm } from "./login-form";
 
+export const metadata = { title: "Entrar" };
+
 export const dynamic = "force-dynamic";
 
 // Marca da tela de login: domínio próprio do escritório ou ?e=slug; sem nenhum dos dois, marca do produto

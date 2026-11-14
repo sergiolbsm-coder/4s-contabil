@@ -7,6 +7,8 @@ import { acessoFinancas, fmtHoras, hojeISO, mesAtual, mesLongo, somarMeses } fro
 import { excluirHoras, lancarHoras } from "@/lib/financas-actions";
 import { fmtData } from "@/lib/entregas";
 
+export const metadata = { title: "Horas" };
+
 export const dynamic = "force-dynamic";
 const campo = "rounded border px-2 py-1 text-sm";
 
@@ -60,7 +62,7 @@ export default async function Horas({ params, searchParams }: { params: Promise<
           {horas.map(({ h, nome }) => (
             <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 p-2 px-3">
               <span>{fmtData(h.data)} · {nome} · {TIPOS_HORA[h.tipo]} · <b>{fmtHoras(h.minutos)}</b>{h.observacao && ` · ${h.observacao}`}</span>
-              {a.edita && <form action={excluirHoras.bind(null, clienteId, h.id)}><Botao className="text-xs text-red-600 underline">Excluir</Botao></form>}
+              {a.edita && <form action={excluirHoras.bind(null, clienteId, h.id)}><Botao confirmar="Excluir este lançamento de horas? Não dá para desfazer." className="text-xs text-red-600 underline">Excluir</Botao></form>}
             </li>
           ))}
         </ul>

@@ -46,7 +46,7 @@ export function Nav({ itens }: { itens: ItemMenu[] }) {
                   const ativoFilho = simples && path === f.href;
                   return (
                     <li key={f.href}>
-                      <Link href={f.href} className={`block whitespace-nowrap rounded px-2 py-1 text-[13px] ${ativoFilho ? "bg-[rgba(255,0,96,0.14)] font-medium text-white" : "text-white/65 hover:bg-white/10 hover:text-white"}`}>
+                      <Link href={f.href} className={`block whitespace-nowrap rounded px-2 py-1 text-[13px] ${ativoFilho ? "bg-[rgba(255,0,96,0.14)] font-medium text-white" : "text-white/80 hover:bg-white/10 hover:text-white"}`}>
                         {f.rotulo}
                       </Link>
                     </li>

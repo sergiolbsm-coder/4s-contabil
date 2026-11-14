@@ -4,6 +4,8 @@ import { carregarBase, dreMes } from "@/lib/financas-dados";
 import { fmtReais } from "@/lib/dinheiro";
 import type { GrupoDre } from "@/db/schema";
 
+export const metadata = { title: "DRE" };
+
 export const dynamic = "force-dynamic";
 
 export default async function Dre({ params, searchParams }: { params: Promise<{ clienteId: string }>; searchParams: Promise<{ mes?: string }> }) {

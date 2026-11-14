@@ -7,6 +7,8 @@ import { carregarBase } from "@/lib/financas-dados";
 import { alternarCategoria, criarCategoria, criarConta, encerrarRecorrencia } from "@/lib/financas-actions";
 import { fmtReais } from "@/lib/dinheiro";
 
+export const metadata = { title: "Cadastros" };
+
 export const dynamic = "force-dynamic";
 const campo = "rounded border px-2 py-1 text-sm";
 
@@ -67,7 +69,7 @@ export default async function Cadastros({ params }: { params: Promise<{ clienteI
           {recs.map((r) => (
             <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
               <span className={r.ativo ? "" : "text-slate-400 line-through"}>{r.tipo === "pagar" ? "Pagar" : "Receber"} · {r.descricao} · {fmtReais(r.valorCentavos)} · dia {r.diaVencimento}{r.categoriaId && ` · ${nomeCat.get(r.categoriaId) ?? ""}`}</span>
-              {a.edita && r.ativo && <form action={encerrarRecorrencia.bind(null, clienteId, r.id)}><Botao className="text-xs text-red-600 underline">Encerrar</Botao></form>}
+              {a.edita && r.ativo && <form action={encerrarRecorrencia.bind(null, clienteId, r.id)}><Botao confirmar="Encerrar esta recorrência? Os meses já gerados continuam; novos meses deixam de ser criados." className="text-xs text-red-600 underline">Encerrar</Botao></form>}
             </li>
           ))}
         </ul>

@@ -7,6 +7,8 @@ import { calcularAvisos, carregarBase, dreMes, fluxoMensal } from "@/lib/financa
 import { fmtReais } from "@/lib/dinheiro";
 import { GraficoFluxo } from "../grafico";
 
+export const metadata = { title: "Finanças · Painel" };
+
 export const dynamic = "force-dynamic";
 
 function Card({ titulo, valor, nota, cor }: { titulo: string; valor: string; nota?: string; cor?: string }) {

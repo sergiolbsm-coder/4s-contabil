@@ -26,7 +26,7 @@ const clienteSchema = z.object({
   observacoes: opt(z.string().trim()),
 });
 
-type Estado = { erro?: string } | undefined;
+type Estado = { erro?: string; ok?: string } | undefined;
 
 async function exigirEdicao() {
   const u = await exigirUsuario();
@@ -59,7 +59,7 @@ export async function atualizarCliente(id: string, _p: Estado, form: FormData): 
   await db.update(clientes).set({ ...r.data, logoUrl: r.data.logoUrl ?? null, atualizadoEm: new Date() }).where(and(eq(clientes.id, id), eq(clientes.escritorioId, u.escritorio.id)));
   await db.insert(auditoria).values({ usuarioId: u.id, escritorioId: u.escritorio.id, acao: "atualizar", entidade: "cliente", entidadeId: id });
   revalidatePath(`/clientes/${id}`);
-  return undefined;
+  return { ok: "Alterações salvas." };
 }
 
 export async function adicionarContato(clienteId: string, form: FormData) {

@@ -1,4 +1,5 @@
 import { Botao } from "@/components/botao";
+import { Selo, TOM_PRIORIDADE, TOM_STATUS_CHAMADO } from "@/components/selo";
 import Link from "next/link";
 import { and, desc, eq, gte, inArray, isNotNull, isNull, ne, or } from "drizzle-orm";
 import { cookies } from "next/headers";
@@ -11,6 +12,8 @@ import { CANAIS, CATEGORIAS, PRIORIDADES, STATUS, estourado } from "@/lib/chamad
 import { definirVista } from "@/lib/chamados-actions";
 import { idValido } from "@/lib/guards";
 import { Kanban, type CardChamado } from "./kanban";
+
+export const metadata = { title: "Chamados" };
 
 export const dynamic = "force-dynamic";
 
@@ -112,8 +115,8 @@ export default async function Chamados({ searchParams }: { searchParams: Promise
                   <td className="p-3 text-slate-500">{c.numero}</td>
                   <td className="p-3"><Link href={`/chamados/${c.id}`} className="font-medium hover:underline">{c.titulo}</Link><div className="text-xs text-slate-500">{c.cliente}{c.canal === "portal" && <span className="ml-1 rounded bg-sky-100 px-1 text-sky-800">via portal</span>}</div></td>
                   <td className="p-3">{CATEGORIAS[c.categoria]}</td>
-                  <td className="p-3">{PRIORIDADES[c.prioridade]}</td>
-                  <td className="p-3">{STATUS[c.status]}</td>
+                  <td className="p-3"><Selo tom={TOM_PRIORIDADE[c.prioridade]}>{PRIORIDADES[c.prioridade]}</Selo></td>
+                  <td className="p-3"><Selo tom={TOM_STATUS_CHAMADO[c.status]}>{STATUS[c.status]}</Selo></td>
                   <td className={`p-3 ${estourado(c.prazoSla, c.status) ? "font-medium text-red-600" : ""}`}>{dt(c.prazoSla)}</td>
                 </tr>
               ))}

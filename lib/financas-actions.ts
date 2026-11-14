@@ -66,6 +66,18 @@ export async function criarLancamento(clienteId: string, tipo: "pagar" | "recebe
   atualizar(clienteId);
 }
 
+// Versão do formulário "Nova conta" com retorno: mostra o erro ao usuário em vez de ignorar em silêncio
+export type EstadoLancamento = { erro?: string; ok?: string; valores?: Record<string, string> } | undefined;
+export async function criarLancamentoEstado(clienteId: string, tipo: "pagar" | "receber", _p: EstadoLancamento, form: FormData): Promise<EstadoLancamento> {
+  const valores = Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === "string")) as Record<string, string>;
+  if (!texto(form, "descricao")) return { erro: "Informe a descrição.", valores };
+  const valor = parseReais(String(form.get("valor") ?? ""));
+  if (!valor) return { erro: "Informe o valor em reais, por exemplo 1.250,90.", valores };
+  if (!dataValida(String(form.get("vencimento") ?? ""))) return { erro: "Informe uma data de vencimento válida.", valores };
+  await criarLancamento(clienteId, tipo, form);
+  return { ok: tipo === "pagar" ? "Conta a pagar lançada." : "Conta a receber lançada." };
+}
+
 export async function editarLancamento(clienteId: string, id: string, form: FormData) {
   const a = await acessoEdicao(clienteId);
   if (!idValido(id)) return;

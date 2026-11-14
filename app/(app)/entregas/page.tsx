@@ -9,6 +9,8 @@ import { homePara, podeVerClientes } from "@/lib/papeis";
 import { TIPOS, fmtCompetencia, fmtData } from "@/lib/entregas";
 import { AcoesEntrega } from "./acoes-entrega";
 
+export const metadata = { title: "Entregas mensais" };
+
 export const dynamic = "force-dynamic";
 
 const dt = (d: Date) => d.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });

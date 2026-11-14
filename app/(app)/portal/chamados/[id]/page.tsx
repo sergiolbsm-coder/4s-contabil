@@ -10,6 +10,8 @@ import { CATEGORIAS, STATUS_CLIENTE, estourado } from "@/lib/chamados";
 import { idValido } from "@/lib/guards";
 import { comentarPortal } from "@/lib/portal-chamados-actions";
 
+export const metadata = { title: "Meu chamado" };
+
 export const dynamic = "force-dynamic";
 
 const dt = (d: Date) => d.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });

@@ -7,6 +7,8 @@ import { homePara, podeVerClientes } from "@/lib/papeis";
 import { competenciaAtual } from "@/lib/entregas";
 import { EntregaForm } from "./entrega-form";
 
+export const metadata = { title: "Nova entrega" };
+
 export const dynamic = "force-dynamic";
 
 export default async function NovaEntrega({ searchParams }: { searchParams: Promise<{ cliente?: string }> }) {

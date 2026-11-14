@@ -7,6 +7,8 @@ import { alternarFuncionario, criarFuncionario } from "@/lib/financas-actions";
 import { fmtReais } from "@/lib/dinheiro";
 import { fmtData } from "@/lib/entregas";
 
+export const metadata = { title: "Funcionários" };
+
 export const dynamic = "force-dynamic";
 const campo = "rounded border px-2 py-1 text-sm";
 const VINCULO = { clt: "CLT", estagio: "Estágio", pro_labore: "Pró-labore (sócio)", autonomo: "Autônomo", pj: "PJ" } as const;

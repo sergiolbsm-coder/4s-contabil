@@ -6,6 +6,8 @@ import { idValido } from "@/lib/guards";
 import { detalheChamado } from "@/lib/chamados-painel-actions";
 import { PainelChamado } from "../painel-chamado";
 
+export const metadata = { title: "Chamado" };
+
 export const dynamic = "force-dynamic";
 
 // Página do chamado: o mesmo painel da gaveta do Kanban, em tela cheia

@@ -13,6 +13,8 @@ import { excluirIndicador } from "@/lib/indicadores-actions";
 import { fmtReais } from "@/lib/dinheiro";
 import { IndicadorForm } from "./indicador-form";
 
+export const metadata = { title: "Indicadores do cliente" };
+
 export const dynamic = "force-dynamic";
 
 export default async function IndicadoresDoCliente({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ mes?: string }> }) {
@@ -56,7 +58,7 @@ export default async function IndicadoresDoCliente({ params, searchParams }: { p
                 <td className="p-3">{x.publicadoEm ? <span className="text-emerald-700">Publicado</span> : <span className="text-slate-500">Rascunho</span>}</td>
                 <td className="space-x-2 p-3 text-right">
                   <Link href={`/clientes/${id}/indicadores?mes=${x.competencia}`} className="underline">editar</Link>
-                  {edita && <form action={excluirIndicador.bind(null, id, x.competencia)} className="inline"><Botao className="text-red-600 underline">excluir</Botao></form>}
+                  {edita && <form action={excluirIndicador.bind(null, id, x.competencia)} className="inline"><Botao confirmar="Excluir os indicadores deste mês? O cliente deixa de vê-los no portal." className="text-red-600 underline">excluir</Botao></form>}
                 </td>
               </tr>
             ))}

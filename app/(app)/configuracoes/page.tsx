@@ -4,6 +4,8 @@ import { ehAdmin, homePara } from "@/lib/papeis";
 import { urlBase } from "@/lib/escritorio";
 import { ConfigForm } from "./config-form";
 
+export const metadata = { title: "Configurações" };
+
 export const dynamic = "force-dynamic";
 
 export default async function Configuracoes() {

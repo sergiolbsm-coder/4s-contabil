@@ -8,6 +8,8 @@ import { ROTULOS_PAPEL, ehAdmin, homePara } from "@/lib/papeis";
 import { alternarAtivo } from "@/lib/usuarios-actions";
 import { NovoUsuarioForm, RedefinirSenha } from "./usuario-ui";
 
+export const metadata = { title: "Usuários e acessos" };
+
 export const dynamic = "force-dynamic";
 
 export default async function Usuarios({ searchParams }: { searchParams: Promise<{ cliente?: string }> }) {
@@ -46,7 +48,7 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
                   <td className="p-3">{x.ativo ? "Ativo" : "Desativado"}{x.trocarSenha && <div className="text-xs text-amber-600">aguarda 1º acesso</div>}</td>
                   <td className="space-y-1 p-3">
                     <RedefinirSenha id={x.id} />
-                    {x.id !== u.id && <form action={alternarAtivo.bind(null, x.id)}><Botao className="underline">{x.ativo ? "desativar" : "reativar"}</Botao></form>}
+                    {x.id !== u.id && <form action={alternarAtivo.bind(null, x.id)}><Botao confirmar={x.ativo ? `Desativar o acesso de ${x.nome}? A pessoa perde o acesso agora.` : undefined} className="underline">{x.ativo ? "desativar" : "reativar"}</Botao></form>}
                   </td>
                 </tr>
               ))}

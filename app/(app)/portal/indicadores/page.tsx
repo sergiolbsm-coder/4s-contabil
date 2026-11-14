@@ -7,6 +7,8 @@ import { homePara } from "@/lib/papeis";
 import { calcularDre, fmtPct, nomeMes, variacao } from "@/lib/indicadores";
 import { fmtReais } from "@/lib/dinheiro";
 
+export const metadata = { title: "Indicadores" };
+
 export const dynamic = "force-dynamic";
 
 const rotuloMes = (c: string) => `${c.slice(5, 7)}/${c.slice(2, 4)}`;

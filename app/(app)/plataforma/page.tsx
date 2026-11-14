@@ -8,6 +8,8 @@ import { homePara } from "@/lib/papeis";
 import { alternarEscritorio, definirDominio } from "@/lib/plataforma-actions";
 import { NovoEscritorioForm } from "./plataforma-form";
 
+export const metadata = { title: "Plataforma" };
+
 export const dynamic = "force-dynamic";
 
 export default async function Plataforma() {

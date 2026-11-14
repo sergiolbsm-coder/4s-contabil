@@ -7,6 +7,8 @@ import { acessoFinancas, mesAtual, mesLongo, situacao, somarMeses } from "@/lib/
 import { carregarBase } from "@/lib/financas-dados";
 import { marcarEnviado } from "@/lib/financas-actions";
 
+export const metadata = { title: "Fechamento" };
+
 export const dynamic = "force-dynamic";
 
 export default async function Fechamento({ params, searchParams }: { params: Promise<{ clienteId: string }>; searchParams: Promise<{ competencia?: string }> }) {

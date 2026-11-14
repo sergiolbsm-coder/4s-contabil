@@ -6,6 +6,8 @@ import { exigirUsuario } from "@/lib/session";
 import { homePara } from "@/lib/papeis";
 import { TIPOS, fmtCompetencia, fmtData } from "@/lib/entregas";
 
+export const metadata = { title: "Meus documentos" };
+
 export const dynamic = "force-dynamic";
 
 const moeda = (c: number | null) => (c == null ? "" : (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }));

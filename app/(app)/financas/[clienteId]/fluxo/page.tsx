@@ -3,6 +3,8 @@ import { BLOCO_ROTULO, carregarBase, classificarBloco, fluxoMensal, type Bloco }
 import { fmtReais } from "@/lib/dinheiro";
 import { GraficoFluxo } from "../../grafico";
 
+export const metadata = { title: "Fluxo de caixa" };
+
 export const dynamic = "force-dynamic";
 
 export default async function Fluxo({ params }: { params: Promise<{ clienteId: string }> }) {
