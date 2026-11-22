@@ -55,7 +55,7 @@ export const mensagemWhatsappTemplate = (e: Escritorio) => e.config.mensagemWhat
 
 // Endereço público do sistema para links em e-mails
 export const urlBase = (e: Pick<Escritorio, "dominio">) =>
-  e.dominio ? `https://${e.dominio}` : (process.env.APP_URL ?? "https://fours-contabil.onrender.com");
+  e.dominio ? `https://${e.dominio}` : (process.env.APP_URL ?? "https://contahub.institutodalideranca.com.br");
 
 // Aceita só letras minúsculas, números e hífen
 export const slugValido = (s: string) => /^[a-z0-9](?:[a-z0-9-]{1,58}[a-z0-9])$/.test(s);
