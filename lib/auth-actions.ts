@@ -5,8 +5,10 @@ import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { escritorios, usuarios } from "@/db/schema";
+import { auditoria, escritorios, sessoes, usuarios } from "@/db/schema";
 import { criarSessao, encerrarSessao, exigirUsuario } from "@/lib/session";
+import { gerarSenhaTemporaria } from "@/lib/senha";
+import { enviarAcesso } from "@/lib/mail";
 import { homePara } from "@/lib/papeis";
 
 const schema = z.object({ email: z.email(), senha: z.string().min(1) });
@@ -53,4 +55,37 @@ export async function trocarSenha(_prev: { erro?: string } | undefined, form: Fo
 
   await db.update(usuarios).set({ senhaHash: await bcrypt.hash(nova, 10), trocarSenha: false }).where(eq(usuarios.id, u.id));
   redirect(homePara(u.papel));
+}
+
+const pedidos = new Map<string, number>();
+
+// "Esqueci minha senha": gera senha provisória e envia só para o e-mail cadastrado (força troca no acesso).
+// Resposta sempre genérica (não revela se o e-mail existe). Sem e-mail configurado, nada é alterado
+// (evita deixar a pessoa sem acesso). No máximo um pedido por e-mail a cada 10 minutos.
+export async function esqueciSenha(_prev: { ok?: string; erro?: string } | undefined, form: FormData) {
+  const resposta = { ok: "Se o e-mail estiver cadastrado, você receberá uma senha provisória em instantes. Se não chegar, fale com o escritório." };
+  try {
+    const email = String(form.get("email") ?? "").trim().toLowerCase();
+    if (!z.email().safeParse(email).success || !process.env.RESEND_API_KEY) return resposta;
+    const ultimo = pedidos.get(email);
+    if (ultimo && Date.now() - ultimo < 10 * 60_000) return resposta;
+    pedidos.set(email, Date.now());
+    const [row] = await db
+      .select({ u: usuarios, e: escritorios })
+      .from(usuarios)
+      .innerJoin(escritorios, eq(escritorios.id, usuarios.escritorioId))
+      .where(eq(usuarios.email, email))
+      .limit(1);
+    if (!row || !row.u.ativo || !row.e.ativo) return resposta;
+    const senha = gerarSenhaTemporaria();
+    const mail = await enviarAcesso(row.e, { nome: row.u.nome, email: row.u.email, senhaTemporaria: senha, redefinicao: true });
+    // só troca a senha se o e-mail realmente saiu; senão a pessoa ficaria sem acesso
+    if (!mail.sent) return resposta;
+    await db.update(usuarios).set({ senhaHash: await bcrypt.hash(senha, 10), trocarSenha: true }).where(eq(usuarios.id, row.u.id));
+    await db.delete(sessoes).where(eq(sessoes.usuarioId, row.u.id));
+    await db.insert(auditoria).values({ usuarioId: row.u.id, escritorioId: row.e.id, acao: "esqueci_senha", entidade: "usuario", entidadeId: row.u.id });
+  } catch {
+    /* resposta genérica mesmo em falha */
+  }
+  return resposta;
 }

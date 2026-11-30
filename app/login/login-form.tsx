@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Botao } from "@/components/botao";
 import { useActionState } from "react";
 import { entrar } from "@/lib/auth-actions";
@@ -14,6 +15,7 @@ export function LoginForm() {
       <Botao disabled={pending} className="w-full rounded bg-brand py-2 text-white disabled:opacity-60">
         {pending ? "Entrando…" : "Entrar"}
       </Botao>
+      <p className="text-center text-sm"><Link href="/esqueci-senha" className="text-slate-500 underline">Esqueci minha senha</Link></p>
     </form>
   );
 }

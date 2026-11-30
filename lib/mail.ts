@@ -34,12 +34,12 @@ const botao = (cor: string, href: string, texto: string) =>
 const cabecalho = (e: Escritorio) =>
   e.logoUrl ? `<img src="${esc(e.logoUrl)}" alt="${esc(e.nome)}" style="max-height:48px">` : `<h2>${esc(e.nome)}</h2>`;
 
-export function enviarAcesso(e: Escritorio, p: { nome: string; email: string; senhaTemporaria: string }) {
-  return enviar(e, p.email, `Seu acesso ao sistema — ${e.nome}`, `
+export function enviarAcesso(e: Escritorio, p: { nome: string; email: string; senhaTemporaria: string; redefinicao?: boolean }) {
+  return enviar(e, p.email, p.redefinicao ? `Redefinição de senha — ${e.nome}` : `Seu acesso ao sistema — ${e.nome}`, `
     <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;color:#0f172a">
       ${cabecalho(e)}
       <p>Olá, ${esc(p.nome)}!</p>
-      <p>Seu acesso foi liberado.</p>
+      <p>${p.redefinicao ? "Recebemos um pedido de redefinição de senha para o seu acesso. Se não foi você, avise o escritório." : "Seu acesso foi liberado."}</p>
       <ul><li><strong>E-mail:</strong> ${esc(p.email)}</li><li><strong>Senha provisória:</strong> ${esc(p.senhaTemporaria)}</li></ul>
       ${botao(e.corPrimaria, `${urlBase(e)}/login`, "Acessar o sistema")}
       <p style="font-size:13px;color:#64748b">No primeiro acesso você criará uma nova senha.</p>
