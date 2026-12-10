@@ -6,10 +6,8 @@ import { PRODUTO, corSegura } from "@/lib/escritorio";
 import { LoginForm } from "./login-form";
 
 export const metadata = { title: "Entrar" };
-
 export const dynamic = "force-dynamic";
 
-// Marca da tela de login: domínio próprio do escritório ou ?e=slug; sem nenhum dos dois, marca do produto
 export default async function Login({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
   const { e } = await searchParams;
   const host = ((await headers()).get("host") ?? "").split(":")[0].toLowerCase();
@@ -20,12 +18,147 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
     .where(and(eq(escritorios.ativo, true), or(host ? eq(escritorios.dominio, host) : undefined, slug ? eq(escritorios.slug, slug) : undefined)))
     .limit(1);
 
+  // Escritório com domínio próprio: layout simples (sem coluna de marketing IDL)
+  if (esc) {
+    return (
+      <main className="mx-auto mt-24 w-full max-w-sm rounded-2xl border bg-white p-8 shadow-[0_24px_64px_rgba(57,22,148,0.12)]"
+        style={{ "--brand": corSegura(esc.cor) } as React.CSSProperties}>
+        {esc.logoUrl
+          // eslint-disable-next-line @next/next/no-img-element
+          ? <img src={esc.logoUrl} alt={esc.nome} className="mb-2 max-h-12" />
+          : <h1 className="mb-1">{esc.nome}</h1>}
+        <p className="mb-5 text-center text-sm text-slate-500">Acesse o sistema de operação</p>
+        <LoginForm />
+        <p className="mt-4 text-center text-[10px] uppercase tracking-wide text-slate-400">{PRODUTO}</p>
+      </main>
+    );
+  }
+
+  // Sem escritório detectado: layout dois-colunas com marketing IDL
   return (
-    <main className="mx-auto mt-24 w-full max-w-sm rounded-2xl border bg-white p-8 shadow-[0_24px_64px_rgba(57,22,148,0.12)]" style={{ "--brand": corSegura(esc?.cor) } as React.CSSProperties}>
-      {esc?.logoUrl ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={esc.logoUrl} alt={esc.nome} className="mb-2 max-h-12" /> : esc ? <h1 className="mb-1">{esc.nome}</h1> : /* eslint-disable-next-line @next/next/no-img-element */ <img src="/logo-idl.png" alt="Instituto da Liderança" className="mx-auto mb-1 h-28 w-auto" />}
-      <p className="mb-5 text-center text-sm text-slate-500">{esc ? "Acesse o sistema de operação" : `${PRODUTO} · acesse o sistema de operação`}</p>
-      <LoginForm />
-      {esc && <p className="mt-4 text-center text-[10px] uppercase tracking-wide text-slate-400">{PRODUTO}</p>}
-    </main>
+    <div style={{ minHeight: "100vh", display: "flex", fontFamily: "'Inter', sans-serif" }}>
+
+      {/* Coluna esquerda — marketing */}
+      <div style={{
+        flex: 1, background: "linear-gradient(160deg,#1A0A3B 0%,#2D0A5F 40%,#0F172A 100%)",
+        color: "#fff", padding: "56px", display: "flex", flexDirection: "column",
+        justifyContent: "center", position: "relative", overflow: "hidden",
+      }}>
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none",
+          background: "radial-gradient(ellipse 60% 40% at 70% 10%,rgba(94,56,255,.28) 0%,transparent 60%), radial-gradient(ellipse 50% 50% at 20% 85%,rgba(192,38,211,.22) 0%,transparent 60%)" }} />
+
+        <div style={{ position: "relative", maxWidth: "520px" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-idl.png" alt="Instituto da Liderança" style={{ height: 48, objectFit: "contain", filter: "brightness(0) invert(1)", marginBottom: 48 }} />
+
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 7, marginBottom: 18,
+            background: "rgba(94,56,255,.3)", border: "1px solid rgba(94,56,255,.5)",
+            borderRadius: 100, padding: "4px 14px", fontSize: 11, fontWeight: 600, color: "#A78BFA" }}>
+            🧾 Plataforma de operação contábil para escritórios IDL
+          </div>
+
+          <h1 style={{ fontSize: "clamp(26px,3.2vw,38px)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-.02em", marginBottom: 14 }}>
+            Gestão completa do<br />
+            <span style={{ background: "linear-gradient(90deg,#A78BFA,#F0ABFC)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+              seu escritório contábil
+            </span>
+          </h1>
+          <p style={{ fontSize: 15, color: "rgba(255,255,255,.65)", lineHeight: 1.65, marginBottom: 44 }}>
+            Clientes, onboarding, chamados, obrigações e faturamento em um único lugar — com identidade visual personalizada para o seu escritório.
+          </p>
+
+          {/* Stats */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 10, marginBottom: 44 }}>
+            {[
+              { v: "∞", l: "Clientes" },
+              { v: "360°", l: "Visão do escritório" },
+              { v: "1", l: "Plataforma unificada" },
+              { v: "24/7", l: "Acesso online" },
+            ].map(s => (
+              <div key={s.l} style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.1)", borderRadius: 12, padding: "14px 10px", textAlign: "center" }}>
+                <div style={{ fontSize: 22, fontWeight: 800, background: "linear-gradient(135deg,#A78BFA,#F0ABFC)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{s.v}</div>
+                <div style={{ fontSize: 9, color: "rgba(255,255,255,.45)", marginTop: 2, fontWeight: 600, textTransform: "uppercase", letterSpacing: ".07em" }}>{s.l}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Features */}
+          <div style={{ marginBottom: 44 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: "rgba(255,255,255,.35)", marginBottom: 16 }}>O que você encontra aqui</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              {[
+                { icon: "👥", t: "Gestão de clientes", d: "Cadastro, contratos e histórico" },
+                { icon: "🚀", t: "Onboarding digital", d: "Checklist guiado de abertura" },
+                { icon: "📋", t: "Central de chamados", d: "Atendimento organizado por prioridade" },
+                { icon: "🗓️", t: "Agenda fiscal", d: "Prazos e obrigações automáticas" },
+                { icon: "💰", t: "Faturamento", d: "Honorários e recebimentos" },
+                { icon: "🏢", t: "Marca própria", d: "Portal com a identidade do escritório" },
+              ].map(f => (
+                <div key={f.t} style={{ display: "flex", gap: 11, alignItems: "flex-start",
+                  background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.08)",
+                  borderRadius: 12, padding: 13 }}>
+                  <div style={{ flexShrink: 0, width: 34, height: 34, borderRadius: 9, fontSize: 18,
+                    background: "linear-gradient(135deg,rgba(94,56,255,.4),rgba(192,38,211,.4))",
+                    display: "flex", alignItems: "center", justifyContent: "center" }}>{f.icon}</div>
+                  <div>
+                    <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 2 }}>{f.t}</div>
+                    <div style={{ fontSize: 11, color: "rgba(255,255,255,.5)", lineHeight: 1.4 }}>{f.d}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Checklist */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+            {[
+              "Dashboard com indicadores do escritório em tempo real",
+              "Portal do cliente com identidade visual personalizada",
+              "Checklist de onboarding configurável por tipo de empresa",
+              "Sistema de chamados com SLA e histórico completo",
+              "Relatórios de produtividade por colaborador",
+            ].map(b => (
+              <div key={b} style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: 13, color: "rgba(255,255,255,.72)" }}>
+                <span style={{ color: "#00D0C9", flexShrink: 0 }}>✓</span> {b}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Coluna direita — formulário */}
+      <div style={{
+        width: 420, flexShrink: 0, background: "#F8F7FF",
+        display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+        padding: "48px 40px", position: "sticky", top: 0, height: "100vh", overflowY: "auto",
+      }}>
+        <div style={{ width: "100%", maxWidth: 340 }}>
+          <div style={{ textAlign: "center", marginBottom: 32 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-idl.png" alt="Instituto da Liderança" style={{ height: 112, objectFit: "contain", marginBottom: 4 }} />
+            <div style={{ fontFamily: "monospace", fontSize: 9, letterSpacing: ".18em", color: "#8B7FC4", textTransform: "uppercase" }}>{PRODUTO} · acesse o sistema de operação</div>
+          </div>
+
+          <div style={{ background: "#fff", borderRadius: 16, border: "1px solid #E5E0FF", boxShadow: "0 4px 24px rgba(94,56,255,.08)", padding: 28 }}
+            style2={{ "--brand": corSegura(undefined) } as React.CSSProperties}>
+            <h2 style={{ fontSize: 19, fontWeight: 700, marginBottom: 4, color: "#2D1B8A" }}>Entrar na plataforma</h2>
+            <p style={{ fontSize: 13, color: "#8B7FC4", marginBottom: 22 }}>Acesse com seu e-mail e senha</p>
+            <LoginForm />
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 7, marginTop: 20 }}>
+            {[
+              { icon: "🏢", t: "Acesse com ?e=slug do escritório para personalizar" },
+              { icon: "🔒", t: "Dados protegidos e isolados por escritório" },
+              { icon: "✅", t: "Plataforma certificada pelo Instituto da Liderança" },
+            ].map(s => (
+              <div key={s.t} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 11, color: "#8B7FC4" }}>
+                <span style={{ flexShrink: 0 }}>{s.icon}</span> {s.t}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
