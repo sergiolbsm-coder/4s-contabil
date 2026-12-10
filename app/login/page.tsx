@@ -36,10 +36,17 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
 
   // Sem escritório detectado: layout dois-colunas com marketing IDL
   return (
+    <>
+    <style>{`
+      @media (max-width: 768px) { .idl-left-col { display: none !important; } .idl-right-col { width: 100% !important; height: 100vh; } }
+      .idl-input:focus { outline: 2px solid #A78BFA !important; outline-offset: 1px; }
+      .idl-btn:hover { opacity: .9; transform: translateY(-1px); transition: all .15s; }
+      a { transition: color .15s; }
+    `}</style>
     <div style={{ minHeight: "100vh", display: "flex", fontFamily: "'Inter', sans-serif" }}>
 
       {/* Coluna esquerda — marketing */}
-      <div style={{
+      <div className="idl-left-col" style={{
         flex: 1, background: "linear-gradient(160deg,#1A0A3B 0%,#2D0A5F 40%,#0F172A 100%)",
         color: "#fff", padding: "56px", display: "flex", flexDirection: "column",
         justifyContent: "center", position: "relative", overflow: "hidden",
@@ -49,7 +56,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
 
         <div style={{ position: "relative", maxWidth: "520px" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-idl.png" alt="Instituto da Liderança" style={{ height: 48, objectFit: "contain", filter: "brightness(0) invert(1)", marginBottom: 48 }} />
+          <img src="/logo-idl.png" alt="Instituto da Liderança" style={{ height: 96, objectFit: "contain", filter: "brightness(0) invert(1)", marginBottom: 48 }} />
 
           <div style={{ display: "inline-flex", alignItems: "center", gap: 7, marginBottom: 18,
             background: "rgba(94,56,255,.3)", border: "1px solid rgba(94,56,255,.5)",
@@ -127,20 +134,13 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       </div>
 
       {/* Coluna direita — formulário */}
-      <div style={{
+      <div className="idl-right-col" style={{
         width: 420, flexShrink: 0, background: "#F8F7FF",
         display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
         padding: "48px 40px", position: "sticky", top: 0, height: "100vh", overflowY: "auto",
       }}>
         <div style={{ width: "100%", maxWidth: 340 }}>
-          <div style={{ textAlign: "center", marginBottom: 32 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-idl.png" alt="Instituto da Liderança" style={{ height: 112, objectFit: "contain", marginBottom: 4 }} />
-            <div style={{ fontFamily: "monospace", fontSize: 9, letterSpacing: ".18em", color: "#8B7FC4", textTransform: "uppercase" }}>{PRODUTO} · acesse o sistema de operação</div>
-          </div>
-
-          <div style={{ background: "#fff", borderRadius: 16, border: "1px solid #E5E0FF", boxShadow: "0 4px 24px rgba(94,56,255,.08)", padding: 28 }}
-            style2={{ "--brand": corSegura(undefined) } as React.CSSProperties}>
+          <div style={{ background: "#fff", borderRadius: 16, border: "1px solid #E5E0FF", boxShadow: "0 4px 24px rgba(94,56,255,.08)", padding: 28 }}>
             <h2 style={{ fontSize: 19, fontWeight: 700, marginBottom: 4, color: "#2D1B8A" }}>Entrar na plataforma</h2>
             <p style={{ fontSize: 13, color: "#8B7FC4", marginBottom: 22 }}>Acesse com seu e-mail e senha</p>
             <LoginForm />
@@ -160,5 +160,6 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
         </div>
       </div>
     </div>
+    </>
   );
 }
