@@ -62,9 +62,9 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           </div>
 
           <h1 style={{ fontSize: "clamp(26px,3.2vw,38px)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-.02em", marginBottom: 14 }}>
-            Gestão completa do<br />
-            <span style={{ background: "linear-gradient(90deg,#A78BFA,#F0ABFC)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-              seu escritório contábil
+            Guia completo da sua<br />gestão de contas<br />
+            <span style={{ fontSize: "0.66em", background: "linear-gradient(90deg,#A78BFA,#F0ABFC)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+              (financeiro, marketing e growth)
             </span>
           </h1>
           <p style={{ fontSize: 15, color: "rgba(255,255,255,.65)", lineHeight: 1.65, marginBottom: 44 }}>
