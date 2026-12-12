@@ -88,15 +88,15 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
 
           {/* Features */}
           <div style={{ marginBottom: 44 }}>
-            <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: "rgba(255,255,255,.35)", marginBottom: 16 }}>O que você encontra aqui</div>
+            <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: "rgba(255,255,255,.35)", marginBottom: 16 }}>O que você, dono do negócio, encontra aqui</div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               {[
-                { icon: "👥", t: "Gestão de clientes", d: "Cadastro, contratos e histórico" },
-                { icon: "🚀", t: "Onboarding digital", d: "Checklist guiado de abertura" },
-                { icon: "📋", t: "Central de chamados", d: "Atendimento organizado por prioridade" },
-                { icon: "🗓️", t: "Agenda fiscal", d: "Prazos e obrigações automáticas" },
-                { icon: "💰", t: "Faturamento", d: "Honorários e recebimentos" },
-                { icon: "🏢", t: "Marca própria", d: "Portal com a identidade do escritório" },
+                { icon: "💰", t: "Financeiro em um só lugar", d: "Contas a pagar, a receber e fluxo de caixa" },
+                { icon: "📊", t: "Resultado da empresa", d: "DRE e indicadores para decidir" },
+                { icon: "🚀", t: "Marketing e growth", d: "Campanhas, vendas, CAC e metas" },
+                { icon: "🤝", t: "Integrado ao seu contador", d: "Feche o mês e envie direto à contabilidade" },
+                { icon: "📁", t: "Seus documentos", d: "O que o contador publica, sempre à mão" },
+                { icon: "💬", t: "Fale com a contabilidade", d: "Abra chamados e acompanhe as respostas" },
               ].map(f => (
                 <div key={f.t} style={{ display: "flex", gap: 11, alignItems: "flex-start",
                   background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.08)",
@@ -116,11 +116,11 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           {/* Checklist */}
           <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
             {[
-              "Dashboard com indicadores do escritório em tempo real",
-              "Portal do cliente com identidade visual personalizada",
-              "Checklist de onboarding configurável por tipo de empresa",
-              "Sistema de chamados com SLA e histórico completo",
-              "Relatórios de produtividade por colaborador",
+              "Veja quanto entra, quanto sai e o que vence, sem planilhas soltas",
+              "Avisos de contas vencidas, inadimplência e saldo projetado",
+              "Saiba quanto falta para bater a meta de vendas",
+              "Funcionários e fechamento do mês no mesmo sistema",
+              "Integre tudo, inclusive com o seu contador",
             ].map(b => (
               <div key={b} style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: 13, color: "rgba(255,255,255,.72)" }}>
                 <span style={{ color: "#00D0C9", flexShrink: 0 }}>✓</span> {b}
