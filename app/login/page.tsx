@@ -58,7 +58,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           <div style={{ display: "inline-flex", alignItems: "center", gap: 7, marginBottom: 18,
             background: "rgba(94,56,255,.3)", border: "1px solid rgba(94,56,255,.5)",
             borderRadius: 100, padding: "4px 14px", fontSize: 11, fontWeight: 600, color: "#A78BFA" }}>
-            🧾 Plataforma de operação contábil para escritórios IDL
+            🧾 Gestão do seu negócio, integrada ao seu contador
           </div>
 
           <h1 style={{ fontSize: "clamp(26px,3.2vw,38px)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-.02em", marginBottom: 14 }}>
@@ -68,15 +68,15 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
             </span>
           </h1>
           <p style={{ fontSize: 15, color: "rgba(255,255,255,.65)", lineHeight: 1.65, marginBottom: 44 }}>
-            Clientes, onboarding, chamados, obrigações e faturamento em um único lugar — com identidade visual personalizada para o seu escritório.
+            Financeiro, vendas e marketing em um único lugar — para você decidir com clareza e trabalhar junto com o seu contador.
           </p>
 
           {/* Stats */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 10, marginBottom: 44 }}>
             {[
-              { v: "∞", l: "Clientes" },
-              { v: "360°", l: "Visão do escritório" },
-              { v: "1", l: "Plataforma unificada" },
+              { v: "360°", l: "Visão do negócio" },
+              { v: "DRE", l: "Resultado do mês" },
+              { v: "1", l: "Lugar para tudo" },
               { v: "24/7", l: "Acesso online" },
             ].map(s => (
               <div key={s.l} style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.1)", borderRadius: 12, padding: "14px 10px", textAlign: "center" }}>
