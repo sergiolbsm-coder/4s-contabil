@@ -76,9 +76,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             {esc.logoUrl ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={esc.logoUrl} alt={esc.nome} className="max-h-10 max-w-full" /> : (
               <>
                 {/* Padrão da plataforma: logo do Instituto da Liderança (recortada) + nome do produto; escritório com logo própria usa a dele */}
-                <span className="block h-14 overflow-hidden rounded-lg bg-white">
+                <span className="block rounded-lg bg-white px-2 py-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logo-idl.png" alt="Instituto da Liderança" className="h-full w-full object-cover" style={{ objectPosition: "50% 53%" }} />
+                  <img src="/logo-idl-marca.png" alt="Instituto da Liderança" width={414} height={161} className="h-auto w-full" />
                 </span>
                 <span className="mt-2 block">{PRODUTO}</span>
               </>
